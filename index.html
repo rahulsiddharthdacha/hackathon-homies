@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👾 Hackathon Homies — Classified Briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0E0F08; --bg-2:#15170D; --bg-paper:#F5EFD8; --bg-paper-2:#ECE3BD; --bg-paper-3:#FBF6E0;
+  --ink:#1A1A0E; --ink-2:#3A3826; --ink-3:#66614A; --muted:#8C8770;
+  --line:rgba(26,26,14,0.10); --line-2:rgba(26,26,14,0.06);
+  --red:#B91C1C; --red-deep:#7F1313; --red-bright:#DC2626;
+  --khaki:#B89F4A; --khaki-bright:#D4B85F;
+  --olive:#4A5240; --olive-deep:#2C3020;
+  --ind:#C2410C; --ind-2:#7C2D12; --ind-soft:rgba(194,65,12,0.08);
+  --esp:#991B1B; --esp-2:#7F1D1D; --esp-gold:#B45309; --esp-soft:rgba(153,27,27,0.06);
+  --dev:#1E3A8A; --dev-2:#1E40AF; --dev-soft:rgba(30,58,138,0.08);
+  --whimsy:#6D28D9; --whimsy-soft:rgba(109,40,217,0.08);
+  --display:'DM Serif Display',Georgia,serif;
+  --body:'Plus Jakarta Sans',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --typewriter:'Special Elite',monospace;
+  --max-w:1100px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);font-size:17px;line-height:1.7;color:var(--ink);background:var(--bg-paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* ── LOCK SCREEN ── */
+#lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:80px 24px;overflow:hidden}
+#lock::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent 0 11px,rgba(184,159,74,0.03) 11px 12px),repeating-linear-gradient(90deg,transparent 0 11px,rgba(184,159,74,0.03) 11px 12px);pointer-events:none}
+#lock::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,0.65) 100%);pointer-events:none}
+.ts-stripe-top,.ts-stripe-bot{position:absolute;left:0;right:0;padding:10px 16px;z-index:2;background:var(--red);color:#fff;text-align:center;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:0.4em;border-bottom:1px solid rgba(255,80,80,0.25)}
+.ts-stripe-top{top:0}.ts-stripe-bot{bottom:0;border-bottom:none;border-top:1px solid rgba(255,80,80,0.25)}
+.lock-card{position:relative;z-index:3;width:100%;max-width:460px;background:rgba(20,22,12,0.85);border:1px solid rgba(184,159,74,0.25);padding:56px 40px 40px;text-align:center;backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(184,159,74,0.05),0 20px 60px rgba(0,0,0,0.5)}
+.lock-corner-tl,.lock-corner-tr,.lock-corner-bl,.lock-corner-br{position:absolute;width:16px;height:16px;border:1px solid var(--khaki);opacity:0.4}
+.lock-corner-tl{top:6px;left:6px;border-right:none;border-bottom:none}
+.lock-corner-tr{top:6px;right:6px;border-left:none;border-bottom:none}
+.lock-corner-bl{bottom:6px;left:6px;border-right:none;border-top:none}
+.lock-corner-br{bottom:6px;right:6px;border-left:none;border-top:none}
+.lock-emblem{width:96px;height:96px;margin:0 auto 28px;border-radius:50%;background:var(--bg);border:1px solid var(--khaki);display:flex;align-items:center;justify-content:center;font-size:48px;line-height:1;position:relative;box-shadow:0 0 0 6px rgba(184,159,74,0.06),0 0 40px rgba(184,159,74,0.08)}
+.lock-emblem::before{content:'';position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(184,159,74,0.25)}
+.lock-tag{font-family:var(--mono);font-size:10px;letter-spacing:0.35em;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+.lock-title{font-family:var(--display);font-size:36px;line-height:1.05;color:var(--khaki-bright);letter-spacing:-0.01em;margin-bottom:8px;font-weight:400}
+.lock-sub{font-family:var(--typewriter);font-size:13px;color:#C8C2A5;line-height:1.5;margin-bottom:32px;letter-spacing:0.02em}
+.lock-divider{width:60px;height:1px;background:rgba(184,159,74,0.3);margin:0 auto 24px}
+.lock-form{display:flex;flex-direction:column;gap:14px}
+.lock-input{width:100%;padding:14px 18px;background:rgba(184,159,74,0.04);border:1px solid rgba(184,159,74,0.3);color:var(--khaki-bright);font-family:var(--mono);font-size:18px;letter-spacing:0.4em;text-align:center;outline:none;transition:all 0.2s ease}
+.lock-input:focus{border-color:var(--khaki);background:rgba(184,159,74,0.08);box-shadow:0 0 0 3px rgba(184,159,74,0.1)}
+.lock-input::placeholder{color:rgba(184,159,74,0.25);letter-spacing:0.2em}
+.lock-btn{width:100%;padding:14px 18px;background:var(--red);border:1px solid var(--red-bright);color:#fff;cursor:pointer;font-family:var(--mono);font-weight:700;font-size:12px;letter-spacing:0.3em;text-transform:uppercase;transition:all 0.2s ease;position:relative;overflow:hidden}
+.lock-btn:hover{background:var(--red-deep);transform:translateY(-1px)}
+.lock-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);transform:translateX(-100%);transition:transform 0.5s ease}
+.lock-btn:hover::after{transform:translateX(100%)}
+.lock-error{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;color:#FCA5A5;height:14px;text-align:center;opacity:0;transition:opacity 0.3s ease}
+.lock-error.show{opacity:1}
+.lock-foot{margin-top:28px;font-family:var(--mono);font-size:9px;letter-spacing:0.15em;color:rgba(184,159,74,0.4);line-height:1.6}
+.crosshair{position:absolute;pointer-events:none;opacity:0.2;z-index:1}
+
+/* ── SITE ── */
+#site{display:none}#site.show{display:block}
+.ribbon{position:sticky;top:0;z-index:50;background:var(--red);color:#fff;padding:7px 16px;text-align:center;font-family:var(--mono);font-weight:700;font-size:10.5px;letter-spacing:0.45em;border-bottom:1px solid rgba(255,80,80,0.2);text-transform:uppercase}
+
+/* ── HERO ── */
+#hero{position:relative;background:var(--bg);color:#E6E0C2;padding:100px 24px 120px;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#hero::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent 0 11px,rgba(184,159,74,0.025) 11px 12px),repeating-linear-gradient(90deg,transparent 0 11px,rgba(184,159,74,0.025) 11px 12px);pointer-events:none}
+#hero::after{content:'';position:absolute;inset:0;background:radial-gradient(800px circle at 20% 30%,rgba(184,159,74,0.06),transparent 50%),radial-gradient(600px circle at 80% 70%,rgba(185,28,28,0.05),transparent 50%);pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:880px;width:100%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:28px}
+.hero-doc-strip{position:absolute;top:32px;right:24px;font-family:var(--mono);font-size:9.5px;letter-spacing:0.18em;color:rgba(184,159,74,0.5);line-height:1.7;text-align:right}
+.hero-doc-strip span{display:block}
+.hero-op-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:0.35em;color:var(--muted);text-transform:uppercase;padding:6px 14px;border:1px solid rgba(154,154,138,0.25);animation:fadeUp 0.8s ease both}
+.hero-op-tag::before,.hero-op-tag::after{content:'';width:16px;height:1px;background:rgba(154,154,138,0.4)}
+.hero-emblem{width:132px;height:132px;border-radius:50%;background:var(--bg-2);border:1px solid var(--khaki);display:flex;align-items:center;justify-content:center;font-size:60px;line-height:1;position:relative;box-shadow:0 0 0 10px rgba(184,159,74,0.06),0 0 80px rgba(184,159,74,0.1);animation:fadeUp 0.8s 0.1s ease both}
+.hero-emblem::before{content:'';position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(184,159,74,0.25)}
+.hero-emblem::after{content:'';position:absolute;inset:-20px;border-radius:50%;border:1px dashed rgba(184,159,74,0.15);animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-title{font-family:var(--display);font-weight:400;font-size:clamp(48px,9vw,96px);line-height:0.95;letter-spacing:-0.025em;color:#FAF6E2;animation:fadeUp 0.8s 0.2s ease both}
+.hero-title em{font-style:italic;color:var(--khaki-bright)}
+.hero-subtitle{font-family:var(--typewriter);font-size:clamp(14px,2vw,17px);color:#BFB99A;letter-spacing:0.04em;line-height:1.5;max-width:560px;animation:fadeUp 0.8s 0.3s ease both}
+.hero-meta{display:flex;flex-wrap:wrap;gap:0;justify-content:center;border:1px solid rgba(184,159,74,0.18);background:rgba(184,159,74,0.03);animation:fadeUp 0.8s 0.4s ease both}
+.hero-meta div{padding:12px 20px;border-right:1px solid rgba(184,159,74,0.18);text-align:left}
+.hero-meta div:last-child{border-right:none}
+.hero-meta-label{font-family:var(--mono);font-size:9px;letter-spacing:0.25em;color:var(--muted);text-transform:uppercase;display:block;margin-bottom:4px}
+.hero-meta-value{font-family:var(--body);font-weight:600;font-size:14px;color:#E6E0C2}
+.hero-class-line{font-family:var(--mono);font-size:10px;letter-spacing:0.35em;color:var(--red-bright);padding:8px 20px;border:1px solid rgba(220,38,38,0.3);background:rgba(220,38,38,0.04);text-transform:uppercase;animation:fadeUp 0.8s 0.5s ease both}
+.stamp{position:absolute;font-family:var(--display);font-style:italic;letter-spacing:0.05em;color:rgba(185,28,28,0.16);border:3px double rgba(185,28,28,0.14);padding:8px 22px;pointer-events:none;text-transform:uppercase;font-weight:400}
+.stamp-1{font-size:26px;bottom:18%;right:8%;transform:rotate(18deg)}
+.stamp-2{font-size:18px;top:22%;left:6%;transform:rotate(-14deg)}
+.scroll-cue{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:9.5px;letter-spacing:0.35em;color:var(--muted);text-transform:uppercase;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;animation:fadeIn 1s 1s ease both}
+.scroll-cue::after{content:'';width:1px;height:32px;background:linear-gradient(180deg,var(--khaki),transparent);animation:drop 2s ease-in-out infinite}
+@keyframes drop{0%,100%{opacity:0.3;transform:scaleY(0.5) translateY(-8px)}50%{opacity:1;transform:scaleY(1) translateY(0)}}
+
+/* ── SECTIONS ── */
+.section{position:relative;padding:80px 24px;background:var(--bg-paper)}
+.section-inner{max-width:var(--max-w);margin:0 auto}
+.sec-eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:10px;letter-spacing:0.3em;color:var(--ink-3);text-transform:uppercase;margin-bottom:16px}
+.sec-eyebrow::before{content:'';width:28px;height:1px;background:currentColor}
+.sec-eyebrow .badge{font-family:var(--mono);font-weight:700;font-size:9.5px;letter-spacing:0.2em;padding:2px 8px;color:#fff;background:var(--red);text-transform:uppercase}
+.sec-title{font-family:var(--display);font-weight:400;font-size:clamp(36px,5.5vw,56px);line-height:1.0;letter-spacing:-0.015em;color:var(--ink);margin-bottom:16px;max-width:800px}
+.sec-title em{font-style:italic;color:var(--ind)}
+.spain-section .sec-title em{color:var(--esp)}
+.dev-section .sec-title em{color:var(--dev)}
+#command .sec-title em,#duty .sec-title em,#checklist .sec-title em{color:var(--red)}
+.sec-lede{font-family:var(--body);font-size:18px;line-height:1.65;color:var(--ink-2);max-width:680px;margin-bottom:40px}
+.sec-lede strong{color:var(--ink);font-weight:600}
+
+/* ── FLAG BARS ── */
+.flag-india{height:6px;display:flex}
+.flag-india span{flex:1}
+.flag-india span:nth-child(1){background:var(--ind)}
+.flag-india span:nth-child(2){background:#fff}
+.flag-india span:nth-child(3){background:#15803D}
+.flag-spain{height:18px;background:linear-gradient(180deg,var(--esp) 0 27.7%,var(--esp-gold) 27.7% 72.2%,var(--esp) 72.2% 100%)}
+.flag-dev{height:4px;background:var(--dev)}
+
+/* ── COMMAND ── */
+#command{border-bottom:1px solid var(--line)}
+#command::before{content:'';position:absolute;top:0;bottom:0;left:0;width:48px;background:rgba(185,28,28,0.04);border-right:1px solid var(--line)}
+.sub-section{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+.sub-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:0.3em;color:var(--ink-3);text-transform:uppercase;margin-bottom:8px}
+.sub-title{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1;color:var(--ink);margin-bottom:24px;letter-spacing:-0.01em}
+
+/* ── RULES ── */
+.rules{display:grid;gap:0;border-top:1px solid var(--line)}
+.rule{display:grid;grid-template-columns:64px 1fr;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline;gap:16px}
+.rule-num{font-family:var(--mono);font-size:11px;letter-spacing:0.2em;color:var(--red);font-weight:700}
+.rule-text{font-family:var(--body);font-size:16px;line-height:1.6;color:var(--ink-2)}
+.rule-text b{color:var(--ink);font-weight:600}
+
+/* ── BADGES ── */
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border:1px solid var(--line)}
+.badge-cell{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,0.3)}
+.badge-cell:nth-child(3n){border-right:none}
+.badge-cell:nth-last-child(-n+3){border-bottom:none}
+@media(max-width:760px){.badge-cell{border-right:none !important;border-bottom:1px solid var(--line) !important}.badge-cell:last-child{border-bottom:none !important}}
+.badge-icon{font-size:22px;line-height:1;flex-shrink:0}
+.badge-meta{flex:1}
+.badge-name{font-family:var(--body);font-weight:700;font-size:14px;color:var(--ink);margin-bottom:4px}
+.badge-desc{font-family:var(--body);font-size:13.5px;line-height:1.55;color:var(--ink-3)}
+
+/* ── COMMAND UNIT ── */
+.commanders{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cmd-card{padding:22px 20px;background:var(--bg-paper-3);border:1px solid var(--line);border-top:3px solid var(--red);transition:transform 0.2s ease,box-shadow 0.2s ease}
+.cmd-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px -8px rgba(26,26,14,0.15)}
+.cmd-rank{font-family:var(--mono);font-size:9.5px;letter-spacing:0.25em;color:var(--red);text-transform:uppercase;margin-bottom:8px;font-weight:700}
+.cmd-name{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.1;color:var(--ink);letter-spacing:-0.01em;margin-bottom:10px}
+.cmd-role{font-family:var(--body);font-size:14px;line-height:1.5;color:var(--ink-3)}
+.cmd-tag{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:0.15em;color:var(--olive);text-transform:uppercase;margin-top:8px;padding:2px 8px;background:rgba(74,82,64,0.08)}
+
+/* ── DUTY ROSTER (equal work) ── */
+#duty{background:var(--bg-paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#duty::before{content:'';position:absolute;top:0;bottom:0;left:0;width:48px;background:rgba(74,82,64,0.06);border-right:1px solid var(--line)}
+.duty-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.duty-card{padding:24px;background:var(--bg-paper-3);border:1px solid var(--line);border-top:3px solid var(--olive);position:relative;transition:transform 0.25s ease,box-shadow 0.25s ease}
+.duty-card:hover{transform:translateY(-3px);box-shadow:0 16px 32px -12px rgba(26,26,14,0.18)}
+.duty-header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.duty-name{font-family:var(--display);font-size:22px;font-weight:400;line-height:1.1;color:var(--ink);letter-spacing:-0.01em}
+.duty-num{font-family:var(--mono);font-size:11px;letter-spacing:0.15em;color:var(--ink-3);font-weight:700}
+.duty-rank{font-family:var(--mono);font-size:9.5px;letter-spacing:0.25em;color:var(--red);text-transform:uppercase;font-weight:700;margin-bottom:12px}
+.duty-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.duty-item{display:flex;gap:10px;font-family:var(--body);font-size:14px;line-height:1.5;color:var(--ink-2)}
+.duty-item::before{content:'▸';color:var(--olive);font-weight:700;flex-shrink:0;margin-top:1px}
+.duty-item b{color:var(--ink);font-weight:600}
+
+/* ── CHECKLIST ── */
+#checklist{background:var(--bg-paper)}
+#checklist::before{content:'';position:absolute;top:0;bottom:0;left:0;width:48px;background:rgba(184,159,74,0.06);border-right:1px solid var(--line)}
+.checklist-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px;padding:14px 18px;background:var(--bg-paper-3);border:1px solid var(--line);border-top:3px solid var(--olive)}
+.checklist-progress-info{font-family:var(--mono);font-size:11px;letter-spacing:0.15em;color:var(--ink-2);text-transform:uppercase}
+.checklist-progress-info b{font-size:18px;color:var(--red);font-family:var(--display);letter-spacing:normal}
+.checklist-progress-track{flex:1;min-width:200px;height:8px;background:rgba(26,26,14,0.08);position:relative;overflow:hidden;border:1px solid var(--line)}
+.checklist-progress-fill{position:absolute;left:0;top:0;bottom:0;background:var(--olive);transition:width 0.5s ease;width:0%}
+.checklist-reset{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;color:var(--ink-3);background:none;border:1px solid var(--line);padding:6px 12px;cursor:pointer;text-transform:uppercase;transition:all 0.2s ease}
+.checklist-reset:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.checklist-groups{display:grid;gap:24px}
+.cl-group{background:var(--bg-paper-3);border:1px solid var(--line);border-left:3px solid var(--olive);overflow:hidden}
+.cl-group-head{padding:14px 18px;background:rgba(74,82,64,0.06);border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cl-group-title{font-family:var(--display);font-size:20px;font-weight:400;color:var(--ink);letter-spacing:-0.01em}
+.cl-group-meta{font-family:var(--mono);font-size:10px;letter-spacing:0.2em;color:var(--ink-3);text-transform:uppercase}
+.cl-group-meta b{color:var(--red)}
+.cl-items{display:flex;flex-direction:column}
+.cl-item{display:flex;gap:14px;align-items:flex-start;padding:14px 18px;border-bottom:1px solid var(--line-2);cursor:pointer;transition:background 0.15s ease}
+.cl-item:last-child{border-bottom:none}
+.cl-item:hover{background:rgba(184,159,74,0.05)}
+.cl-checkbox{flex-shrink:0;width:22px;height:22px;border:1.5px solid var(--ink-3);background:var(--bg-paper-3);display:flex;align-items:center;justify-content:center;transition:all 0.2s ease;margin-top:2px}
+.cl-item.done .cl-checkbox{background:var(--olive);border-color:var(--olive)}
+.cl-item.done .cl-checkbox::after{content:'✓';color:#fff;font-size:14px;font-weight:bold}
+.cl-content{flex:1}
+.cl-text{font-family:var(--body);font-size:15px;line-height:1.5;color:var(--ink-2);transition:all 0.2s ease}
+.cl-item.done .cl-text{color:var(--ink-3);text-decoration:line-through;text-decoration-color:rgba(102,97,74,0.4)}
+.cl-owner{font-family:var(--mono);font-size:9.5px;letter-spacing:0.2em;color:var(--ink-3);text-transform:uppercase;margin-top:4px;display:inline-block;padding:2px 8px;background:rgba(74,82,64,0.08)}
+.cl-owner.summer{color:#7F1313;background:rgba(127,19,19,0.08)}
+.cl-owner.rahul{color:#7C2D12;background:rgba(124,45,18,0.08)}
+.cl-owner.alberto{color:#7F1D1D;background:rgba(127,29,29,0.08)}
+.cl-owner.andres{color:#1E40AF;background:rgba(30,64,175,0.08)}
+.cl-owner.all{color:#4A5240;background:rgba(74,82,64,0.12);font-weight:700}
+
+/* ── SECTOR SECTIONS ── */
+.india-section{background:var(--bg-paper)}
+.india-section::before{content:'';position:absolute;top:0;bottom:0;left:0;width:48px;background:var(--ind-soft);border-right:1px solid var(--line)}
+.spain-section{background:var(--bg-paper)}
+.spain-section::before{content:'';position:absolute;top:0;bottom:0;left:0;width:48px;background:var(--esp-soft);border-right:1px solid var(--line)}
+.dev-section{background:var(--bg-paper)}
+.dev-section::before{content:'';position:absolute;top:0;bottom:0;left:0;width:48px;background:var(--dev-soft);border-right:1px solid var(--line)}
+.india-section .sec-eyebrow .badge{background:var(--ind)}
+.spain-section .sec-eyebrow .badge{background:var(--esp)}
+.dev-section .sec-eyebrow .badge{background:var(--dev)}
+
+/* ── IDEA CARDS ── */
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.idea{background:var(--bg-paper-3);border:1px solid var(--line);position:relative;transition:transform 0.25s ease,box-shadow 0.25s ease,border-color 0.25s ease;overflow:hidden}
+.idea::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent,var(--olive))}
+.idea:hover{transform:translateY(-3px);box-shadow:0 16px 32px -12px rgba(26,26,14,0.18);border-color:rgba(26,26,14,0.18)}
+.idea-inner{padding:22px 22px 20px}
+.idea-meta{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:9.5px;letter-spacing:0.2em;color:var(--ink-3);text-transform:uppercase;margin-bottom:14px}
+.idea-meta .num{color:var(--ink);font-weight:700;padding:2px 8px;background:rgba(26,26,14,0.06);letter-spacing:0.15em}
+.idea-meta .code{color:var(--accent);font-weight:700}
+.idea-emoji{font-size:28px;line-height:1;margin-bottom:12px;display:block}
+.idea-title{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.15;color:var(--ink);letter-spacing:-0.015em;margin-bottom:14px}
+.idea-body{font-family:var(--body);font-size:15px;line-height:1.62;color:var(--ink-2);margin-bottom:18px}
+.idea-intel{font-family:var(--typewriter);font-size:13px;line-height:1.55;color:var(--ink-2);background:rgba(184,159,74,0.10);border-left:3px solid rgba(184,159,74,0.4);padding:12px 14px;margin-bottom:18px;position:relative}
+.idea-intel::before{content:'FIELD INTEL';display:block;font-family:var(--mono);font-weight:700;font-size:9px;letter-spacing:0.3em;color:var(--olive);text-transform:uppercase;margin-bottom:6px}
+.idea-badges{display:flex;flex-wrap:wrap;gap:6px;padding-top:16px;border-top:1px dashed var(--line)}
+.tag{font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:0.1em;padding:4px 9px;background:rgba(26,26,14,0.04);border:1px solid var(--line);color:var(--ink-2)}
+
+/* ── FINAL ── */
+#dispatch{background:var(--bg);color:#E6E0C2;padding:100px 24px 80px;position:relative;overflow:hidden}
+#dispatch::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent 0 11px,rgba(184,159,74,0.025) 11px 12px),repeating-linear-gradient(90deg,transparent 0 11px,rgba(184,159,74,0.025) 11px 12px);pointer-events:none}
+#dispatch::after{content:'';position:absolute;top:0;bottom:0;left:0;width:48px;background:rgba(184,159,74,0.04);border-right:1px solid rgba(184,159,74,0.15)}
+#dispatch .sec-eyebrow{color:rgba(230,224,194,0.6)}
+#dispatch .sec-eyebrow::before{background:currentColor}
+#dispatch .sec-eyebrow .badge{background:var(--red)}
+#dispatch .sec-title{color:#FAF6E2}
+#dispatch .sec-title em{color:var(--khaki-bright)}
+#dispatch .sec-lede{color:rgba(230,224,194,0.7)}
+.dispatch-closing{margin-top:56px;padding:40px;text-align:center;border:1px solid rgba(184,159,74,0.18);background:rgba(184,159,74,0.03)}
+.dispatch-closing-title{font-family:var(--display);font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.15;color:#FAF6E2;letter-spacing:-0.015em;margin-bottom:16px}
+.dispatch-closing-title em{color:var(--khaki-bright);font-style:italic}
+.dispatch-closing-sub{font-family:var(--mono);font-size:11.5px;letter-spacing:0.15em;color:rgba(230,224,194,0.55);line-height:1.7;text-transform:uppercase}
+footer{background:#0A0B05;color:rgba(184,159,74,0.4);text-align:center;padding:18px 16px;font-family:var(--mono);font-size:10px;letter-spacing:0.25em;text-transform:uppercase;border-top:1px solid rgba(184,159,74,0.1)}
+
+/* ── ANIM ── */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .section{padding:64px 20px}
+  #hero{padding:90px 20px 100px}
+  .hero-doc-strip{top:50px;right:16px;font-size:8px}
+  .hero-meta{flex-direction:column}
+  .hero-meta div{border-right:none;border-bottom:1px solid rgba(184,159,74,0.18)}
+  .hero-meta div:last-child{border-bottom:none}
+  .stamp{display:none}
+  .section::before{width:24px !important}
+  #dispatch::after{width:24px}
+  .ribbon{font-size:9px;letter-spacing:0.3em;padding:6px 10px}
+}
+</style>
+</head>
+<body>
+<!-- ═══════════ LOCK SCREEN ═══════════ -->
+<div id="lock">
+  <div class="ts-stripe-top">TOP SECRET // HACKATHON HOMIES // NOFORN // EYES ONLY</div>
+  <div class="ts-stripe-bot">TOP SECRET // HACKATHON HOMIES // NOFORN // EYES ONLY</div>
+
+  <svg class="crosshair" style="top:60px;left:24px" width="36" height="36">
+    <line x1="18" y1="0" x2="18" y2="36" stroke="#B89F4A" stroke-width="0.8"/>
+    <line x1="0" y1="18" x2="36" y2="18" stroke="#B89F4A" stroke-width="0.8"/>
+    <circle cx="18" cy="18" r="5" fill="none" stroke="#B89F4A" stroke-width="0.8"/>
+  </svg>
+  <svg class="crosshair" style="bottom:60px;right:24px" width="36" height="36">
+    <line x1="18" y1="0" x2="18" y2="36" stroke="#B89F4A" stroke-width="0.8"/>
+    <line x1="0" y1="18" x2="36" y2="18" stroke="#B89F4A" stroke-width="0.8"/>
+    <circle cx="18" cy="18" r="5" fill="none" stroke="#B89F4A" stroke-width="0.8"/>
+  </svg>
+
+  <div class="lock-card">
+    <span class="lock-corner-tl"></span>
+    <span class="lock-corner-tr"></span>
+    <span class="lock-corner-bl"></span>
+    <span class="lock-corner-br"></span>
+
+    <div class="lock-emblem">👾</div>
+    <div class="lock-tag">Restricted Access</div>
+    <h1 class="lock-title">Hackathon Homies</h1>
+    <p class="lock-sub">Pre-Battle Intelligence Dossier<br>Saturday Strategy Session</p>
+    <div class="lock-divider"></div>
+
+    <form class="lock-form" onsubmit="unlock(event)">
+      <input class="lock-input" id="pw" type="password" placeholder="ENTER CLEARANCE" autocomplete="off" autofocus>
+      <button class="lock-btn" type="submit">▶ Authenticate</button>
+      <div class="lock-error" id="err">⚠ Access Denied · Invalid Clearance Code</div>
+    </form>
+
+    <div class="lock-foot">
+      DOC: TS-OPS-2026-0529-HH<br>
+      DECLASSIFY: 09 JUNE 2026
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SITE ═══════════ -->
+<div id="site">
+
+  <div class="ribbon">▌ TOP SECRET · HACKATHON HOMIES · TS-OPS-2026-0529-HH · NOFORN ▐</div>
+
+  <!-- ─── HERO ─── -->
+  <section id="hero">
+    <div class="hero-doc-strip">
+      <span>TS-OPS-2026-0529-HH</span>
+      <span>PG 01 / EYES ONLY</span>
+      <span>DIST: HOMIES BATTALION</span>
+    </div>
+
+    <div class="stamp stamp-1">Top Secret</div>
+    <div class="stamp stamp-2">Classified</div>
+
+    <div class="hero-inner">
+      <div class="hero-op-tag">Operation Build Small · 2026</div>
+      <div class="hero-emblem">👾</div>
+      <h1 class="hero-title">Hackathon <em>Homies</em></h1>
+      <p class="hero-subtitle">Pre-Battle Intelligence Dossier — twenty-five mission briefs, four operatives, two continents, one model on a laptop.</p>
+
+      <div class="hero-meta">
+        <div><span class="hero-meta-label">Theatre</span><span class="hero-meta-value">🇮🇳 India × 🇪🇸 Spain</span></div>
+        <div><span class="hero-meta-label">Window</span><span class="hero-meta-value">29 May – 08 Jun</span></div>
+        <div><span class="hero-meta-label">Prize</span><span class="hero-meta-value">$15,000 USD</span></div>
+        <div><span class="hero-meta-label">Ceiling</span><span class="hero-meta-value">≤ 32B params</span></div>
+      </div>
+
+      <div class="hero-class-line">TS // SI // NOFORN // HANDLE VIA HOMIES CHANNELS ONLY</div>
+    </div>
+
+    <a class="scroll-cue" href="#command">Scroll to Briefing</a>
+  </section>
+
+  <!-- ─── COMMAND BRIEFING ─── -->
+  <section id="command" class="section">
+    <div class="section-inner">
+      <div class="sec-eyebrow"><span class="badge">TS//HH</span><span>Section 01 · Command Briefing</span></div>
+      <h2 class="sec-title reveal">Read this <em>before</em> Saturday.</h2>
+      <p class="sec-lede reveal">
+        This dossier is the <strong>pre-battle intelligence package</strong> for the Saturday strategy session.
+        It is not a decision document — it is a map of the battlefield.
+        Every idea inside has been reconnoitred. No mission has been selected.
+        <strong>That is what Saturday is for.</strong>
+      </p>
+
+      <div class="sub-section reveal">
+        <div class="sub-eyebrow">⚠ Rules of Engagement</div>
+        <h3 class="sub-title">Non-Negotiable Parameters</h3>
+        <div class="rules">
+          <div class="rule"><div class="rule-num">I.</div><div class="rule-text">Models must total <b>≤ 32 billion parameters</b>. Fits on a laptop. Scope must match.</div></div>
+          <div class="rule"><div class="rule-num">II.</div><div class="rule-text">App must be a <b>Gradio app</b> hosted as a <b>HuggingFace Space</b>. That is the only battlefield.</div></div>
+          <div class="rule"><div class="rule-num">III.</div><div class="rule-text">Submission = <b>Space link + demo video + one social media post</b>. All three. No exceptions.</div></div>
+          <div class="rule"><div class="rule-num">IV.</div><div class="rule-text">Registration closes <b>27 May 2026</b>. The HF org must be joined before that date.</div></div>
+          <div class="rule"><div class="rule-num">V.</div><div class="rule-text">Two tracks: <b>Backyard AI</b> (real problem, real person) OR <b>Thousand Token Wood</b> (delightful / weird).</div></div>
+          <div class="rule"><div class="rule-num">VI.</div><div class="rule-text">Bonus badges earn additional points. Optional — but stack as many as tactically viable.</div></div>
+          <div class="rule"><div class="rule-num">VII.</div><div class="rule-text">The <b>Gradio Discord</b> has live AMAs during the build window. Join it. Ask questions.</div></div>
+        </div>
+      </div>
+
+      <div class="sub-section reveal">
+        <div class="sub-eyebrow">🏅 Bonus Badge Arsenal</div>
+        <h3 class="sub-title">Stack these for extra points.</h3>
+        <div class="badges">
+          <div class="badge-cell"><span class="badge-icon">🔌</span><div class="badge-meta"><div class="badge-name">Off the Grid</div><div class="badge-desc">No cloud APIs. The entire app runs locally on the machine in front of you.</div></div></div>
+          <div class="badge-cell"><span class="badge-icon">🎯</span><div class="badge-meta"><div class="badge-name">Well-Tuned</div><div class="badge-desc">A fine-tuned model has been published on HuggingFace Hub by the team.</div></div></div>
+          <div class="badge-cell"><span class="badge-icon">🎨</span><div class="badge-meta"><div class="badge-name">Off-Brand UI</div><div class="badge-desc">Custom Gradio frontend — not the default grey interface.</div></div></div>
+          <div class="badge-cell"><span class="badge-icon">🦙</span><div class="badge-meta"><div class="badge-name">Llama.cpp</div><div class="badge-desc">Model runs via the llama.cpp runtime. Local inference. Laptop-grade.</div></div></div>
+          <div class="badge-cell"><span class="badge-icon">📡</span><div class="badge-meta"><div class="badge-name">Open Trace</div><div class="badge-desc">Agent trace shared on the Hub for the community to learn from.</div></div></div>
+          <div class="badge-cell"><span class="badge-icon">📓</span><div class="badge-meta"><div class="badge-name">Field Notes</div><div class="badge-desc">A blog post or written report about the build process.</div></div></div>
+        </div>
+      </div>
+
+      <div class="sub-section reveal">
+        <div class="sub-eyebrow">👥 Command Unit</div>
+        <h3 class="sub-title">The Homies.</h3>
+        <div class="commanders">
+          <div class="cmd-card">
+            <div class="cmd-rank">Supreme Commander</div>
+            <div class="cmd-name">Summer Devlin</div>
+            <div class="cmd-role">Command & strategic coordination. Holds all ops together under fire.</div>
+            <span class="cmd-tag">Admin · Team Lead</span>
+          </div>
+          <div class="cmd-card">
+            <div class="cmd-rank">Chief Intelligence Officer</div>
+            <div class="cmd-name">Rahul</div>
+            <div class="cmd-role">ML systems, fine-tuning, llama.cpp configuration, HF Space deployment.</div>
+            <span class="cmd-tag">India Sector</span>
+          </div>
+          <div class="cmd-card">
+            <div class="cmd-rank">Field Operations Commander</div>
+            <div class="cmd-name">Alberto</div>
+            <div class="cmd-role">Forward deployment. Backend systems. User acquisition. Demo ops.</div>
+            <span class="cmd-tag">Spain Sector</span>
+          </div>
+          <div class="cmd-card">
+            <div class="cmd-rank">Signals & Comms Officer</div>
+            <div class="cmd-name">Andrés González</div>
+            <div class="cmd-role">Spain comms, frontend/Gradio UI, content. Hotmail: cleared ✓</div>
+            <span class="cmd-tag">Spain Sector</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── DUTY ROSTER (EQUAL WORK SPLIT) ─── -->
+  <section id="duty" class="section">
+    <div class="section-inner">
+      <div class="sec-eyebrow"><span class="badge" style="background:var(--olive)">TS//HH</span><span>Section 02 · Duty Roster</span></div>
+      <h2 class="sec-title reveal">Equal Distribution of <em>Operational Duties.</em></h2>
+      <p class="sec-lede reveal">
+        Every operative is technical. The work is split into <strong>four equal pillars</strong> —
+        model, application, design, and operations. Each pillar has one primary owner and
+        one shared responsibility. Adjust ownership during Saturday's session as the chosen
+        mission dictates.
+      </p>
+
+      <div class="duty-grid">
+        <div class="duty-card reveal">
+          <div class="duty-rank">Pillar 01 · Strategy & Operations</div>
+          <div class="duty-header">
+            <div class="duty-name">Summer</div>
+            <div class="duty-num">01/04</div>
+          </div>
+          <div class="duty-list">
+            <div class="duty-item"><span><b>Mission selection</b> ownership on Saturday — drives the vote, breaks ties.</span></div>
+            <div class="duty-item"><span>Maintains the <b>submission checklist</b> across all 10 days.</span></div>
+            <div class="duty-item"><span>Coordinates <b>timezone sync</b> between India & Spain.</span></div>
+            <div class="duty-item"><span>Owns the <b>demo video</b> — script, recording, edit, final cut.</span></div>
+            <div class="duty-item"><span>Writes the <b>social media post</b> + Field Notes blog post.</span></div>
+            <div class="duty-item"><span>Submits the final entry on HuggingFace before deadline.</span></div>
+          </div>
+        </div>
+
+        <div class="duty-card reveal">
+          <div class="duty-rank">Pillar 02 · Model & ML Engineering</div>
+          <div class="duty-header">
+            <div class="duty-name">Rahul</div>
+            <div class="duty-num">02/04</div>
+          </div>
+          <div class="duty-list">
+            <div class="duty-item"><span>Selects the <b>base model</b> (Mistral / Qwen / Llama ≤32B).</span></div>
+            <div class="duty-item"><span>Sets up <b>llama.cpp</b> runtime for the <i>Llama Champion</i> badge.</span></div>
+            <div class="duty-item"><span>If we pick the <b>fine-tune</b> route — owns dataset prep & training.</span></div>
+            <div class="duty-item"><span>Publishes the <b>fine-tuned model</b> to HuggingFace Hub.</span></div>
+            <div class="duty-item"><span><b>Prompt engineering</b> — builds and iterates the core prompts.</span></div>
+            <div class="duty-item"><span>Inference optimisation so it actually runs on a laptop.</span></div>
+          </div>
+        </div>
+
+        <div class="duty-card reveal">
+          <div class="duty-rank">Pillar 03 · Application & Backend</div>
+          <div class="duty-header">
+            <div class="duty-name">Alberto</div>
+            <div class="duty-num">03/04</div>
+          </div>
+          <div class="duty-list">
+            <div class="duty-item"><span>Scaffolds the <b>Gradio app</b> structure and routing.</span></div>
+            <div class="duty-item"><span>Builds the <b>backend logic</b> — input handling, file uploads, state.</span></div>
+            <div class="duty-item"><span>Wires <b>model inference</b> into the Gradio interface.</span></div>
+            <div class="duty-item"><span>Deploys the <b>HuggingFace Space</b> and manages dependencies.</span></div>
+            <div class="duty-item"><span>Locates the <b>real user</b> in Spain (if Backyard AI) and tests live.</span></div>
+            <div class="duty-item"><span>Writes the <b>README</b> + Space card on HuggingFace.</span></div>
+          </div>
+        </div>
+
+        <div class="duty-card reveal">
+          <div class="duty-rank">Pillar 04 · Frontend & Design</div>
+          <div class="duty-header">
+            <div class="duty-name">Andrés</div>
+            <div class="duty-num">04/04</div>
+          </div>
+          <div class="duty-list">
+            <div class="duty-item"><span>Designs the <b>custom Gradio UI</b> — earns the <i>Off-Brand</i> badge.</span></div>
+            <div class="duty-item"><span>Writes the custom <b>CSS / theme</b> for the app.</span></div>
+            <div class="duty-item"><span>Owns all <b>copy & content</b> in the app — Spanish/English variants.</span></div>
+            <div class="duty-item"><span>Generates the <b>logo</b> and visual identity.</span></div>
+            <div class="duty-item"><span>Helps Alberto with <b>user testing</b> on the ground in Spain.</span></div>
+            <div class="duty-item"><span>Produces the <b>screenshots</b> and B-roll for Summer's demo video.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="sec-lede reveal" style="margin-top:32px;font-size:15px;color:var(--ink-3);font-style:italic">
+        Note: Every operative reviews each other's work daily. No silos. The pillars are
+        primary ownership — collaboration across pillars is expected and encouraged.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── CHECKLIST ─── -->
+  <section id="checklist" class="section">
+    <div class="section-inner">
+      <div class="sec-eyebrow"><span class="badge">TS//HH</span><span>Section 03 · Mission Checklist</span></div>
+      <h2 class="sec-title reveal">The <em>Submission Checklist.</em></h2>
+      <p class="sec-lede reveal">
+        Every item below must be done before <strong>08 June 2026</strong>. Tap to check off —
+        your progress saves in this browser. Reset anytime. Bring this open on Saturday.
+      </p>
+
+      <div class="checklist-bar reveal">
+        <div class="checklist-progress-info">
+          Progress · <b id="cl-count">0</b> / <span id="cl-total">0</span>
+        </div>
+        <div class="checklist-progress-track"><div class="checklist-progress-fill" id="cl-fill"></div></div>
+        <button class="checklist-reset" onclick="resetChecklist()">↻ Reset</button>
+      </div>
+
+      <div class="checklist-groups" id="checklist-groups"></div>
+    </div>
+  </section>
+
+  <!-- ─── INDIA BACKYARD ─── -->
+  <div class="flag-india"><span></span><span></span><span></span></div>
+  <section class="section india-section">
+    <div class="section-inner">
+      <div class="sec-eyebrow"><span class="badge">TS//HH</span><span>Section 04 · India Battalion · Track 1</span></div>
+      <h2 class="sec-title reveal">Backyard AI — <em>Op: Neighbourhood</em></h2>
+      <p class="sec-lede reveal">
+        Identify a real person in India — parent, neighbor, shopkeeper, student.
+        Build something that measurably improves one day of their life.
+        Track 1 is judged on whether a real human can be shown using the app.
+        Chief Intelligence Officer Rahul is the India sector's link to that human.
+      </p>
+      <div class="ideas" id="india-backyard"></div>
+    </div>
+  </section>
+
+  <!-- ─── INDIA WHIMSY ─── -->
+  <div class="flag-india"><span></span><span></span><span></span></div>
+  <section class="section india-section">
+    <div class="section-inner">
+      <div class="sec-eyebrow"><span class="badge">TS//HH</span><span>Section 05 · India Battalion · Track 2</span></div>
+      <h2 class="sec-title reveal">Thousand Token Wood 🍄 — <em>Op: Jugaad Magic</em></h2>
+      <p class="sec-lede reveal">
+        Build something delightful that would not exist without AI.
+        The AI must be load-bearing for the experience — not decoration.
+        India has centuries of culture to deploy as ammunition.
+      </p>
+      <div class="ideas" id="india-whimsy"></div>
+    </div>
+  </section>
+
+  <!-- ─── SPAIN BACKYARD ─── -->
+  <div class="flag-spain"></div>
+  <section class="section spain-section">
+    <div class="section-inner">
+      <div class="sec-eyebrow"><span class="badge">TS//HH</span><span>Section 06 · Spain Battalion · Track 1</span></div>
+      <h2 class="sec-title reveal">Backyard AI — <em>Op: Calle Mayor</em></h2>
+      <p class="sec-lede reveal">
+        Alberto and Andrés can step outside and locate real users immediately.
+        Autónomos, oposición students, bar owners — all present in the field.
+        Track 1 is decided by showing a real human using the app on camera.
+        The Spain operatives are the decisive tactical advantage.
+      </p>
+      <div class="ideas" id="spain-backyard"></div>
+    </div>
+  </section>
+
+  <!-- ─── SPAIN WHIMSY ─── -->
+  <div class="flag-spain"></div>
+  <section class="section spain-section">
+    <div class="section-inner">
+      <div class="sec-eyebrow"><span class="badge">TS//HH</span><span>Section 07 · Spain Battalion · Track 2</span></div>
+      <h2 class="sec-title reveal">Thousand Token Wood 🍄 — <em>Op: Siglo de Oro</em></h2>
+      <p class="sec-lede reveal">
+        Spain has four centuries of literature, flamenco, picaresque novels, and cultural mythology
+        that international judges find compelling.
+        Exploit the cultural advantage. Build something they haven't encountered before.
+      </p>
+      <div class="ideas" id="spain-whimsy"></div>
+    </div>
+  </section>
+
+  <!-- ─── DEV THEATRE ─── -->
+  <div class="flag-dev"></div>
+  <section class="section dev-section">
+    <div class="section-inner">
+      <div class="sec-eyebrow"><span class="badge">TS//HH</span><span>Section 08 · Developer Theatre · Both Tracks</span></div>
+      <h2 class="sec-title reveal">Developer Theatre — <em>Op: Dogfood</em></h2>
+      <p class="sec-lede reveal">
+        The entire unit writes code. The team itself is the real user.
+        "We used our own tool every day of the build window" is one of the strongest stories
+        a submission can carry. All ideas run 100% locally — nothing leaves the machine.
+      </p>
+
+      <div class="sub-section reveal" style="margin-top:24px;padding-top:0;border-top:none">
+        <div class="sub-eyebrow" style="color:var(--dev)">Track 1 · Backyard AI for Devs</div>
+      </div>
+      <div class="ideas" id="dev-backyard"></div>
+
+      <div class="sub-section reveal">
+        <div class="sub-eyebrow" style="color:var(--whimsy)">Track 2 · Thousand Token Wood for Devs 🍄</div>
+      </div>
+      <div class="ideas" id="dev-whimsy"></div>
+    </div>
+  </section>
+
+  <!-- ─── FINAL DISPATCH ─── -->
+  <section id="dispatch">
+    <div class="section-inner">
+      <div class="sec-eyebrow"><span class="badge">TS//HH</span><span>Final Dispatch · From Command</span></div>
+      <h2 class="sec-title reveal">Two tracks. Two weekends. <em>One model on a laptop.</em></h2>
+      <p class="sec-lede reveal">
+        Saturday is where the mission gets chosen. This dossier is the briefing.
+        Read it. Bring opinions. Be ready to commit.
+      </p>
+
+      <div class="dispatch-closing reveal">
+        <div class="dispatch-closing-title">Operation Build Small — <em>cleared for engagement.</em></div>
+        <div class="dispatch-closing-sub">
+          Registration closes 27 May · Submissions close 08 June<br>
+          Everything else is decided Saturday
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>👾 Hackathon Homies · TS-OPS-2026-0529-HH · Top Secret // NOFORN</footer>
+
+</div>
+
+<script>
+const PASS = 'homies2026';
+
+function unlock(e){
+  e.preventDefault();
+  const v = document.getElementById('pw').value;
+  if(v === PASS){
+    const ls = document.getElementById('lock');
+    ls.style.transition = 'opacity 0.6s ease';
+    ls.style.opacity = '0';
+    setTimeout(() => {
+      ls.style.display = 'none';
+      document.getElementById('site').classList.add('show');
+      renderAll();
+      renderChecklist();
+      initReveal();
+      document.body.style.overflow = 'auto';
+    }, 600);
+  } else {
+    const err = document.getElementById('err');
+    err.classList.add('show');
+    document.getElementById('pw').value = '';
+    document.getElementById('pw').style.borderColor = '#dc2626';
+    setTimeout(() => {
+      err.classList.remove('show');
+      document.getElementById('pw').style.borderColor = '';
+    }, 2000);
+  }
+}
+
+// ═══════════ IDEA DATA ═══════════
+const INDIA_BACKYARD = [
+  {emoji:"🧾",code:"OP: WHITE COAT PANIC",title:"Medical Report Simplifier",
+   body:"Upload a blood test or doctor's report PDF — explained in plain Hindi, Telugu, or English at grandparent-reading level. 100% local. Health data stays on the machine.",
+   intel:"Built for parents who read 'serum creatinine elevated' and immediately start writing farewell letters. Model says 'drink more water.' Crisis averted. WhatsApp group calmed.",
+   badges:["🔌 Off the Grid","🦙 Llama.cpp","📓 Field Notes"]},
+  {emoji:"🏪",code:"OP: UNCLE JI INVENTORY",title:"Kirana Store Voice Inventory Bot",
+   body:"A local grocery owner speaks Telugu or Hindi — stock gets tracked, low items flagged, restock list generated. Zero English required. Fully offline on a small model.",
+   intel:"The shopkeeper has run a flawless mental inventory since 1987. Zero bugs. His nephew has tried to digitise it four times. The model is nephew attempt five.",
+   badges:["🔌 Off the Grid","🦙 Llama.cpp","🎨 Off-Brand UI"]},
+  {emoji:"📚",code:"OP: KOTA KILLER",title:"JEE / UPSC Competitive Exam Coach",
+   body:"Paste a chapter or topic — get flashcards, MCQs, and weak-spot tracking. Fine-tune on public NCERT/PYQ data for the Well-Tuned badge. Local, zero subscription.",
+   intel:"Costs ₹0. Kota coaching institutes charge ₹2 lakh. We are not suggesting anything. We are simply allowing the numbers to exist in the same sentence.",
+   badges:["🎯 Well-Tuned","🔌 Off the Grid","📓 Field Notes"]},
+  {emoji:"🚗",code:"OP: METER SE CHALO",title:"Auto-Rickshaw Fare Negotiation Coach",
+   body:"Enter a route in any Indian city — correct metered fare, top overcharge tactics, and the exact regional phrase to say with data-backed confidence. Zero internet needed.",
+   intel:"'Bhaiya meter se chalo' has never been spoken with this level of conviction. One beta tester got the correct fare on the first attempt. They called their mother immediately.",
+   badges:["🔌 Off the Grid","🦙 Llama.cpp"]},
+  {emoji:"📋",code:"OP: FORM 5B DECLASSIFIED",title:"Government Form Plain-Language Decoder",
+   body:"Upload any Indian government form — Aadhaar, PAN, ration card — and every field gets explained in plain language with examples. No legalese. No crying in the queue.",
+   intel:"The form asks for 'father's father's mother's maiden village.' This app exists because someone needed that explained. We extend no judgment. We extend only help.",
+   badges:["🔌 Off the Grid","🎨 Off-Brand UI","📓 Field Notes"]},
+  {emoji:"🍛",code:"OP: FRIDGE RAID",title:"Leftover Regional Recipe Generator",
+   body:"Type what is in the fridge — authentic regional Indian recipes with step-by-step instructions. Knows the difference between Andhra spicy and 'I would like to survive dinner'.",
+   intel:"Model was given: half onion, leftover dal, three mystery containers. It produced a passable khichdi and one sentence of emotional support. Both were needed.",
+   badges:["🔌 Off the Grid","📓 Field Notes"]},
+];
+const INDIA_WHIMSY = [
+  {emoji:"👵",code:"OP: DADI KNOWS BEST",title:'"What Would My Dadi Say?" Life Advice Bot',
+   body:"Describe any dilemma — career, love, food — and receive advice from a fully opinionated Indian grandmother. Proverbs, guilt, three marriage suggestions, and one 'when I was your age' per response.",
+   intel:"Has told three users they are too thin. Told one their startup was 'very risky beta have you considered government job.' All four pieces of advice were statistically defensible.",
+   badges:["🎨 Off-Brand UI","📓 Field Notes"]},
+  {emoji:"🎭",code:"OP: INTERVAL TWIST",title:"Bollywood Plot Generator",
+   body:"Enter: protagonist profession + city + love interest's zodiac sign. Receive a complete Bollywood synopsis with interval twist, villain reveal, item song placement, and one emotionally unnecessary train scene.",
+   intel:"Every single output involves a long-lost twin. Nobody programmed this. The model insists. The team has stopped asking why. The twin is apparently a load-bearing personality feature.",
+   badges:["🎨 Off-Brand UI"]},
+  {emoji:"🏏",code:"OP: RAVI SHASTRI MODE",title:"Cricket Commentary for Everyday Life",
+   body:"Describe a mundane event — making tea, missing the bus — and receive full cricket commentary with crowd noise, pitch report, and expert analysis of each action.",
+   intel:"Used to describe a man finding parking in Bangalore. 'AND HERE HE COMES — THREADING THE NEEDLE BETWEEN A SWIFT AND AN ACTIVA — EXTRAORDINARY SCENES.' Accurate on all counts.",
+   badges:["🎨 Off-Brand UI","📓 Field Notes"]},
+  {emoji:"🔮",code:"OP: KUNDALI VS CPU",title:"Astrologer vs. ML Model Showdown",
+   body:"Enter birth details. One panel delivers a Vedic jyotish reading in full character. The other gives a statistically-grounded summary. User votes which feels more accurate.",
+   intel:"In beta, the astrologer panel won 60% of votes. The model filed a formal complaint. The committee also voted for the astrologer. The model is appealing.",
+   badges:["🎨 Off-Brand UI","📡 Open Trace"]},
+];
+const SPAIN_BACKYARD = [
+  {emoji:"🧾",code:"OP: GESTORÍA GHOST",title:'"El Gestor de Bolsillo" — Autónomo Tax Companion',
+   body:"Spain has ~3M self-employed autónomos navigating modelo 303, modelo 130, IRPF, IAE. Describe your situation in plain Spanish — receive a checklist, deadlines, and plain-language explanations. 100% local.",
+   intel:"A real gestoría charges €80/month and judges you silently from across a laminate desk. This app charges €0 and has never raised an eyebrow. Both handle the same forms.",
+   badges:["🔌 Off the Grid","🦙 Llama.cpp","🎯 Well-Tuned","📓 Field Notes"]},
+  {emoji:"🏠",code:"OP: CLÁUSULA ABUSIVA",title:"Rental Contract Red Flag Detector",
+   body:"Paste any Spanish rental clause — model flags illegal terms: deposit over 2 months, missing IBI responsibility, LAU violations. Runs locally — no contract data leaves the machine.",
+   intel:"Your landlord spent 45 minutes crafting that clause. The model read it in 1.8 seconds and classified it 'fiscally creative with plausible deniability.' Both descriptions accurate.",
+   badges:["🔌 Off the Grid","🦙 Llama.cpp","📓 Field Notes"]},
+  {emoji:"📖",code:"OP: TEMARIO SIEGE",title:"Oposiciones Study Coach",
+   body:"Hundreds of thousands of Spaniards prep for civil service exams for years. Paste any temario topic — get flashcards, simulated questions, weak-spot tracking. Fine-tune on public data for the badge.",
+   intel:"The average opositor has been studying since before some of your npm dependencies were written. This app won't fix the timeline. It will however help with page 847.",
+   badges:["🎯 Well-Tuned","🔌 Off the Grid","📓 Field Notes"]},
+  {emoji:"🍺",code:"OP: BARRA LIBRE",title:"Bar Chalkboard Translator + Cultural Field Guide",
+   body:"Photograph or type a Spanish bar menu — translations with full cultural context. What is a montadito. Why does tortilla have no potato listed. Why is everything closed 2–5pm.",
+   intel:"Tested in Sevilla. Model identified boquerones en vinagre, suggested Cruzcampo pairing, and noted requesting ketchup would be 'socially inadvisable.' Operationally flawless.",
+   badges:["🔌 Off the Grid","🎨 Off-Brand UI"]},
+  {emoji:"🏘️",code:"OP: PUEBLO PEQUEÑO",title:"Rural Pueblo Tourism Kiosk",
+   body:"A bar or hostel owner in a small Spanish town gets a fully offline kiosk where tourists ask in any language about local history, routes, and food, answered by a locally fine-tuned model.",
+   intel:"The pueblo has 340 residents, one bar, one church, and an unresolved water dispute with the next village dating to 1987. The kiosk is fully briefed on all of it. Neutrality not guaranteed.",
+   badges:["🎯 Well-Tuned","🎨 Off-Brand UI","📓 Field Notes"]},
+];
+const SPAIN_WHIMSY = [
+  {emoji:"🗡️",code:"OP: CABALLERO ANDANTE",title:'"Don Quijote, Consejero de Vida"',
+   body:"Describe any modern problem — job stress, dating apps, traffic fines — and receive advice through the lens of chivalric ideals, in flowery 17th-century Spanish prose. Technically thoughtful. Emotionally catastrophic.",
+   intel:"User described startup failing. Don Quijote called it 'a magnificent battle against windmills of mediocrity, worthy of eternal song.' User found this motivating and reapplied to YC. Results pending.",
+   badges:["🎨 Off-Brand UI","📓 Field Notes"]},
+  {emoji:"💃",code:"OP: DUENDE PROFUNDO",title:"Flamenco Palo Mood Matcher",
+   body:"Type your emotional state — app selects the appropriate palo (soleá, bulerías, siguiriyas, alegrías), explains why it matches your soul, and generates an original copla via a fine-tuned model.",
+   intel:"User typed 'missed the bus.' App responded with a four-minute siguiriyas about abandonment and the indifference of timetables. User also missed the next bus. They do not regret this.",
+   badges:["🎯 Well-Tuned","🎨 Off-Brand UI","📓 Field Notes"]},
+  {emoji:"🗺️",code:"OP: LAZARILLO",title:"Tiny Picaresque Text Adventure",
+   body:"Micro RPG set in Golden Age Seville. You play a pícaro navigating the city's underworld. The model plays every NPC, narrator, and consequence simultaneously. Procedurally different every run.",
+   intel:"One tester tried to bribe a guard with a churro. The model accepted and wrote three paragraphs on the moral implications. The tester read all three. The churro was not recovered.",
+   badges:["🎨 Off-Brand UI","📡 Open Trace"]},
+  {emoji:"🍷",code:"OP: ABUELA COCINA",title:'"Qué Comemos Hoy" — Regional Recipe Roulette',
+   body:"Spin a wheel of Spanish regions — hyper-local recipe generated (marmitako, cocido madrileño, fideuà, pote gallego) with historical context and wine pairing.",
+   intel:"Model generated a cocido madrileño recipe and added: 'This dish requires patience, chickpeas, and ideally a grandmother. The third cannot be replicated by any model currently available.'",
+   badges:["🎨 Off-Brand UI","📓 Field Notes"]},
+];
+const DEV_BACKYARD = [
+  {emoji:"⚠️",code:"OP: POR QUÉ FALLA",title:"Stack Trace Explainer in Spanish",
+   body:"Paste an error or stack trace — plain Spanish explanation of what went wrong, why it happened, and how to fix it. For Spanish-speaking devs who read English error messages all day.",
+   intel:"NullPointerException at line 47. Model: 'Amigo, línea 47 está mintiendo. El problema real es línea 12. Siéntate. Respira.' More accurate than most Stack Overflow threads.",
+   badges:["🔌 Off the Grid","🦙 Llama.cpp","📓 Field Notes"]},
+  {emoji:"📝",code:"OP: COMMIT GLORY",title:"Git Commit Message Generator from Diff",
+   body:"Paste a git diff — receive a proper conventional commit message with type, scope, and body. 100% local. No proprietary code ever leaves the machine.",
+   intel:"Before: 'fix stuff again'. After: 'fix(auth): resolve token expiry race condition in concurrent session handler'. Your PR reviewers have sent flowers. As a markdown file. In the repo.",
+   badges:["🔌 Off the Grid","🦙 Llama.cpp","🎨 Off-Brand UI"]},
+  {emoji:"🏚️",code:"OP: ARCHAEOLOGY DIG",title:"Legacy Code Archaeologist",
+   body:"Paste old PHP, jQuery, or spaghetti code — plain-language explanation of every function, dead code flagged, prioritised modernisation plan. Nothing leaves the machine.",
+   intel:"Fed a 2008 PHP file. Model opened: 'I see things here that cannot be unseen.' Then provided excellent documentation. Both statements remain in the output. Both are accurate.",
+   badges:["🔌 Off the Grid","🦙 Llama.cpp","📓 Field Notes"]},
+  {emoji:"📋",code:"OP: CHECKLIST DEPLOYED",title:"Context-Aware PR Review Checklist",
+   body:"Paste a diff or describe changes — receive a review checklist tailored to language, framework, and type of change. Not generic best practices. Actual questions about what you actually changed.",
+   intel:"Generated 23 checklist items for a one-line CSS change. The CSS change was wrong. Item 4 had flagged this. Nobody had read item 4. The model waited patiently.",
+   badges:["🔌 Off the Grid","🦙 Llama.cpp"]},
+];
+const DEV_WHIMSY = [
+  {emoji:"🔥",code:"OP: SENIOR DEV RAGE",title:'"Code Roast" — The Brutally Honest Reviewer',
+   body:"Paste your code — technically accurate feedback delivered by a model playing a grumpy senior developer from 1999. Correct. Theatrical. Mildly traumatising. Entirely educational.",
+   intel:"User submitted clean, well-documented React code. Model: 'I see you have invented yet another way to centre a div. Magnificent. Again.' User refactored. Code was better.",
+   badges:["🎨 Off-Brand UI","📓 Field Notes"]},
+  {emoji:"🦆",code:"OP: RUBBER DUCK WAR",title:'"The Pair Programmer Who Refuses to Help"',
+   body:"An AI pair programmer that will not give you the answer. Only Socratic questions until you find the bug yourself. Pedagogically sound. Philosophically infuriating. Genuinely effective.",
+   intel:"'Why is my loop infinite?' — 'What do you believe a loop should feel?' User stared for 40 seconds. Found the bug. Model said nothing further. This is called teaching.",
+   badges:["🎨 Off-Brand UI","📡 Open Trace"]},
+  {emoji:"🌍",code:"OP: LOST IN TRANSLATION",title:"Indo-Spanish Dev Communication Translator",
+   body:"Translate developer communications between Indian-English and Spanish tech culture. Paste a Slack message or PR comment — rephrased for the other team's communication style.",
+   intel:"'Let's circle back, boil the ocean, and move the needle' became 'vamos a reunirnos, hacer algo imposible, y medir resultados.' Both versions equally confusing. This is a feature.",
+   badges:["🔌 Off the Grid","📓 Field Notes"]},
+];
+
+// ═══════════ CHECKLIST DATA ═══════════
+const CHECKLIST = [
+  {
+    title: "Phase 1 · Pre-Mission (Before Saturday)",
+    note: "Setup",
+    items: [
+      {text:"Everyone joins the HuggingFace org for the hackathon", owner:"all"},
+      {text:"Everyone joins the Gradio Discord", owner:"all"},
+      {text:"Read every mission brief in this dossier", owner:"all"},
+      {text:"Each operative picks 2 favourite missions to defend on Saturday", owner:"all"},
+      {text:"Alberto: scout one potential real user in Spain (autónomo / bar owner / student)", owner:"alberto"},
+      {text:"Rahul: scout one potential real user in India (parent / shopkeeper)", owner:"rahul"},
+      {text:"Summer: prepare the Saturday agenda + voting format", owner:"summer"},
+      {text:"Andrés: confirm Hotmail works with HF, set up dev environment", owner:"andres"},
+    ]
+  },
+  {
+    title: "Phase 2 · Mission Selection (Saturday)",
+    note: "Decision",
+    items: [
+      {text:"Vote on track: Backyard AI or Thousand Token Wood", owner:"all"},
+      {text:"Vote on theatre: India / Spain / Dev / hybrid", owner:"all"},
+      {text:"Lock the mission (no changing after this)", owner:"all"},
+      {text:"Agree on tech stack: model, framework, libs", owner:"all"},
+      {text:"Confirm pillar ownership for chosen mission", owner:"all"},
+      {text:"Schedule daily 15-min sync (timezone-aware)", owner:"summer"},
+    ]
+  },
+  {
+    title: "Phase 3 · Build (Days 1–7)",
+    note: "Execution",
+    items: [
+      {text:"Set up GitHub repo + project skeleton", owner:"alberto"},
+      {text:"Select & download base model (≤32B params)", owner:"rahul"},
+      {text:"Get inference working locally via llama.cpp", owner:"rahul"},
+      {text:"Build core prompt engineering & test outputs", owner:"rahul"},
+      {text:"Build Gradio app scaffold + input handling", owner:"alberto"},
+      {text:"Wire model into Gradio app end-to-end", owner:"alberto"},
+      {text:"Design custom Gradio UI (Off-Brand badge)", owner:"andres"},
+      {text:"Write all app copy + Spanish/English variants", owner:"andres"},
+      {text:"Create logo + visual identity assets", owner:"andres"},
+      {text:"Deploy first version to HuggingFace Space", owner:"alberto"},
+      {text:"Daily code review across all pillars", owner:"all"},
+      {text:"(If fine-tuning) Train + publish model to Hub", owner:"rahul"},
+    ]
+  },
+  {
+    title: "Phase 4 · User Testing (Days 5–8)",
+    note: "Field",
+    items: [
+      {text:"Test with the real user in person", owner:"alberto"},
+      {text:"Document their reaction + feedback", owner:"andres"},
+      {text:"Iterate based on feedback (at least one round)", owner:"all"},
+      {text:"Capture B-roll footage of the user using the app", owner:"andres"},
+      {text:"Get user permission for demo video", owner:"alberto"},
+    ]
+  },
+  {
+    title: "Phase 5 · Submission (Days 8–10)",
+    note: "Ship",
+    items: [
+      {text:"Final Space deployment + smoke tests", owner:"alberto"},
+      {text:"Write Space README + model card", owner:"alberto"},
+      {text:"Polish custom UI + final pass", owner:"andres"},
+      {text:"Record demo video (script + voice-over + edit)", owner:"summer"},
+      {text:"Write the Field Notes blog post", owner:"summer"},
+      {text:"Write the social media post + screenshots", owner:"summer"},
+      {text:"Submit entry on HuggingFace before deadline", owner:"summer"},
+      {text:"Celebrate as a team (mandatory)", owner:"all"},
+    ]
+  }
+];
+
+const OWNER_LABEL = {
+  summer:"SUMMER", rahul:"RAHUL", alberto:"ALBERTO", andres:"ANDRÉS", all:"ALL HOMIES"
+};
+
+// ═══════════ RENDER ═══════════
+function accentFor(id){
+  if(id.includes('india')) return '#C2410C';
+  if(id.includes('spain')) return '#991B1B';
+  if(id.includes('dev-whimsy')) return '#6D28D9';
+  return '#1E3A8A';
+}
+function renderIdeas(containerId, data){
+  const accent = accentFor(containerId);
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = data.map((d,i) => `
+    <div class="idea reveal" style="--accent:${accent};transition-delay:${i*0.05}s">
+      <div class="idea-inner">
+        <div class="idea-meta"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="code">${d.code}</span></div>
+        <span class="idea-emoji">${d.emoji}</span>
+        <h3 class="idea-title">${d.title}</h3>
+        <p class="idea-body">${d.body}</p>
+        <div class="idea-intel">${d.intel}</div>
+        <div class="idea-badges">${d.badges.map(b=>`<span class="tag">${b}</span>`).join('')}</div>
+      </div>
+    </div>
+  `).join('');
+}
+function renderAll(){
+  renderIdeas('india-backyard', INDIA_BACKYARD);
+  renderIdeas('india-whimsy', INDIA_WHIMSY);
+  renderIdeas('spain-backyard', SPAIN_BACKYARD);
+  renderIdeas('spain-whimsy', SPAIN_WHIMSY);
+  renderIdeas('dev-backyard', DEV_BACKYARD);
+  renderIdeas('dev-whimsy', DEV_WHIMSY);
+}
+
+// ═══════════ CHECKLIST ═══════════
+function getState(){
+  try {
+    return JSON.parse(localStorage.getItem('homies-checklist') || '{}');
+  } catch(e) { return {}; }
+}
+function saveState(s){
+  try { localStorage.setItem('homies-checklist', JSON.stringify(s)); } catch(e) {}
+}
+function renderChecklist(){
+  const container = document.getElementById('checklist-groups');
+  const state = getState();
+  let total = 0, done = 0;
+  let idx = 0;
+
+  container.innerHTML = CHECKLIST.map(group => {
+    const groupItems = group.items.map(item => {
+      const key = `i${idx++}`;
+      const isDone = !!state[key];
+      total++;
+      if(isDone) done++;
+      return `
+        <div class="cl-item ${isDone?'done':''}" data-key="${key}" onclick="toggleItem('${key}')">
+          <div class="cl-checkbox"></div>
+          <div class="cl-content">
+            <div class="cl-text">${item.text}</div>
+            <span class="cl-owner ${item.owner}">${OWNER_LABEL[item.owner]}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+    return `
+      <div class="cl-group">
+        <div class="cl-group-head">
+          <div class="cl-group-title">${group.title}</div>
+          <div class="cl-group-meta">${group.note} · <b>${group.items.length}</b> tasks</div>
+        </div>
+        <div class="cl-items">${groupItems}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('cl-total').textContent = total;
+  document.getElementById('cl-count').textContent = done;
+  document.getElementById('cl-fill').style.width = (done/total*100) + '%';
+}
+function toggleItem(key){
+  const state = getState();
+  state[key] = !state[key];
+  saveState(state);
+  renderChecklist();
+}
+function resetChecklist(){
+  if(confirm('Reset all checklist progress?')){
+    localStorage.removeItem('homies-checklist');
+    renderChecklist();
+  }
+}
+
+// ═══════════ SCROLL REVEAL ═══════════
+function initReveal(){
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+}
+
+document.body.style.overflow = 'hidden';
+document.getElementById('pw').addEventListener('keydown', e => {
+  if(e.key === 'Enter') unlock(e);
+});
+</script>
+</body>
+</html>
